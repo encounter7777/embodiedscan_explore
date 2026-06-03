@@ -8,16 +8,16 @@ The code focuses on one controlled question: how much does the 2D image backbone
 
 ## Contents
 
-1. [Project Scope](#project-scope)
-2. [Repository Layout](#repository-layout)
-3. [Environment](#environment)
-4. [Data and Weights](#data-and-weights)
-5. [Backbone Variants](#backbone-variants)
-6. [Training and Evaluation](#training-and-evaluation)
-7. [Results](#results)
-8. [Visualization](#visualization)
-9. [Paper Assets](#paper-assets)
-10. [Citation and License](#citation-and-license)
+- [Exploring Image Backbone Effects for EmbodiedScan Occupancy](#exploring-image-backbone-effects-for-embodiedscan-occupancy)
+  - [Contents](#contents)
+  - [Project Scope](#project-scope)
+  - [Repository Layout](#repository-layout)
+  - [Environment](#environment)
+  - [Data and Weights](#data-and-weights)
+  - [Backbone Variants](#backbone-variants)
+  - [Training and Evaluation](#training-and-evaluation)
+  - [Results](#results)
+  - [Citation and License](#citation-and-license)
 
 ## Project Scope
 
@@ -59,15 +59,6 @@ EmbodiedScan/
 `-- run.sh
 ```
 
-Related paper and experiment files are outside this code directory:
-
-```text
-../paper_script/                 # SPIE paper source
-../experiment_result/result.txt  # class-wise occupancy results
-../experiment_result/memory.txt  # runtime, memory, and parameter results
-../experiment_result/*.png       # paper figures
-../experiment_result/*.pdf       # qualitative visualization figures
-```
 
 ## Environment
 
@@ -176,12 +167,7 @@ run.sh
 
 ## Results
 
-The main quantitative result files are:
 
-```text
-../experiment_result/result.txt
-../experiment_result/memory.txt
-```
 
 Main mIoU comparison:
 
@@ -209,45 +195,7 @@ Resource comparison:
 
 The main observation is that changing the image backbone can improve occupancy accuracy more than several occupancy-specific architectural changes on the same benchmark. DINOv2 gives the best mIoU, BLIP2 is close but more expensive, CLIP-ViT is a moderate improvement, and CLIP-ResNet is a negative case showing that image pretraining alone does not guarantee better dense occupancy features.
 
-## Visualization
 
-Qualitative outputs and paper figures are stored in:
-
-```text
-../experiment_result/spie_occ_vis_figure(new).pdf
-../experiment_result/pipeline1.png
-../experiment_result/alternative_backbone.png
-```
-
-The visualization scripts in this fork include camera-pose helpers for repeatable scene rendering, including automatic pose selection for saved `.npy` visualization files.
-
-## Paper Assets
-
-The paper source is maintained in:
-
-```text
-../paper_script/
-```
-
-Important paper files:
-
-```text
-../paper_script/main.tex
-../paper_script/section/introduction.tex
-../paper_script/section/relatedwork.tex
-../paper_script/section/method.tex
-../paper_script/section/experiment.tex
-../paper_script/section/conclusion.tex
-../paper_script/section/refs.bib
-../paper_script/paper_revise.md
-../paper_script/paper_revise_task24.md
-```
-
-The current paper title is:
-
-```text
-Exploring image backbone effects for EmbodiedScan semantic occupancy prediction
-```
 
 ## Citation and License
 
