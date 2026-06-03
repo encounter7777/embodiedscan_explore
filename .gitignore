@@ -153,4 +153,4 @@ vis3d/
 
 vis_dir/
 
-*.md
+#*.md
